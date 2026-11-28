@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <!-- ADDED: new fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;800&family=Noto+Serif+Ethiopic:wght@600;800&display=swap" rel="stylesheet">
   <style>
     :root{--ink:#151413;--muted:#696157;--paper:#fff9ee;--surface:#fff;--line:#e9decc;--gold:#bd8427;--gold-soft:#f6d37a;--forest:#173e35;--mint:#74bf92;--rose:#984232;--blue:#315f7c;--shadow:0 18px 54px rgba(21,20,19,.14);--radius:8px}
@@ -93,7 +92,6 @@
     .footer p,.footer a{color:rgba(255,255,255,.78);text-decoration:none}
     .footer-list{display:grid;gap:8px;margin-top:10px}
     .footer-label{margin-bottom:8px;color:var(--gold-soft);font-weight:900}
-    /* Animation helpers */
     .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.2,1)}
     .reveal.visible{opacity:1;transform:translateY(0)}
     .reveal-zoom{opacity:0;transform:scale(.95);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.2,1)}
@@ -109,7 +107,6 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 
-  <!-- ADDED: new font + animation + styling layer (nothing above was removed; this overrides/extends it) -->
   <style>
     :root{--serif:Fraunces,"Noto Serif Ethiopic",Georgia,serif;--sans:Figtree,"Noto Sans Ethiopic",Inter,system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.24,1)}
     body{font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -120,7 +117,6 @@
     input,select,textarea{transition:border-color .2s,box-shadow .2s}
     input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(189,132,39,.2);outline:0}
     .eyebrow{letter-spacing:.02em;text-transform:none;font-size:.82rem}
-    /* Hero: one orchestrated entrance */
     .hero::before{animation:heroSettle 2.4s var(--ease) both}
     .hero-glow{animation:none;opacity:.6}
     .kicker{font-weight:600;font-size:.92rem;animation:rise .8s .1s var(--ease) both}
@@ -136,7 +132,6 @@
     .action{font-weight:700}
     .action:hover{transform:none}
     .action:active{transform:scale(.97)}
-    /* Cards: calmer */
     .card{box-shadow:none;animation:cardIn .6s var(--ease) both;transition:border-color .25s,box-shadow .25s}
     .card:hover{transform:none;border-color:#d9c39a;box-shadow:0 14px 36px rgba(21,20,19,.1)}
     .card:hover .image-wrap img{transform:none}
@@ -144,14 +139,12 @@
     .item-name{font-size:1.3rem;font-weight:700}
     .badge,.mini,.rating,.price,.add-btn,.chip{font-weight:700}
     .reveal,.reveal-zoom{transform:none;transition:opacity .9s var(--ease)}
-    /* Cart + toast motion */
     .scrim{transition:opacity .3s var(--ease)}
     .scrim[hidden]{display:block}
     .cart{transition:transform .4s var(--ease)}
     .cart-line{animation:cardIn .35s var(--ease) both}
     .floating-toast{position:fixed;left:50%;bottom:24px;z-index:60;display:grid;gap:2px;padding:12px 18px;border-radius:var(--radius);background:var(--ink);color:#fff;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .3s,transform .35s var(--ease)}
     .floating-toast.show{display:grid!important;opacity:1;transform:translate(-50%,0)}
-    /* Styles for classes used in the HTML that had no rules */
     .section-head{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;margin:8px 0 22px}
     .section-head p:last-child{color:var(--muted);max-width:52ch}
     .order-chip{padding:0 16px;background:var(--forest);color:#fff;font-weight:700}
@@ -180,36 +173,29 @@
     @media(max-width:640px){.split{grid-template-columns:1fr}}
   </style>
 
-  <!-- ===== ADDED: EXTRA ANIMATIONS (overrides earlier rules, nothing removed) ===== -->
   <style id="baron-animations">
     .scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:100;background:linear-gradient(90deg,#bd8427,#f6d37a);transform:scaleX(0);transform-origin:left;pointer-events:none}
-
     .hero-glow{animation:glowFloat 9s ease-in-out infinite!important}
     h1{background:linear-gradient(110deg,#f8d676 35%,#fff6d6 50%,#f8d676 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
        animation:titleIn 1.1s .25s var(--ease) both,titleShine 6s 1.6s ease-in-out infinite!important}
     .hero-inner{will-change:transform}
-
     .action,.add-btn,.secondary-btn,.primary-btn,.checkout-btn{position:relative;overflow:hidden}
     .action.primary::after,.checkout-btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:btnShine 4.5s 2s ease-in-out infinite;pointer-events:none}
     .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rippleOut .6s ease-out forwards;pointer-events:none}
-
     .chip{transition:background .25s,color .25s,border-color .25s,transform .2s var(--ease)}
     .chip:hover{transform:translateY(-2px)}
     .chip.active{animation:chipPop .35s var(--ease)}
-
     .card{transition:transform .35s var(--ease),border-color .25s,box-shadow .35s}
     .card:hover{transform:translateY(-6px)!important}
     .image-wrap img{transition:transform .8s var(--ease)}
     .card:hover .image-wrap img{transform:scale(1.07)!important}
     .badge{transition:transform .3s var(--ease)}
     .card:hover .badge{transform:translateY(-2px) scale(1.05)}
-
     .cart-count.bump,#toolbarTotal.bump{animation:bump .45s var(--ease)}
     .cart-toggle.wiggle{animation:wiggle .5s var(--ease)}
     .cart-toggle{animation:toggleIn .7s 1.2s var(--ease) both}
     .toolbar{transition:box-shadow .3s}
     .toolbar.stuck{box-shadow:0 10px 30px rgba(21,20,19,.1)}
-
     .feature-grid .panel{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .25s,box-shadow .3s}
     .feature-grid.visible .panel{opacity:1;transform:none}
     .feature-grid.visible .panel:nth-child(1){transition-delay:.05s}
@@ -220,7 +206,6 @@
     .feature-grid.visible .panel:nth-child(6){transition-delay:.55s}
     .feature-grid.visible .panel:nth-child(7){transition-delay:.65s}
     .feature-grid.visible .panel:hover{transform:translateY(-4px);border-color:#d9c39a;box-shadow:0 14px 34px rgba(21,20,19,.09);transition-delay:0s}
-
     .status:not(:empty){animation:statusIn .4s var(--ease)}
     .pill{transition:transform .2s var(--ease),background .2s}
     .pill:hover{transform:translateY(-2px);background:#efe4cc}
@@ -230,7 +215,6 @@
     .footer.visible .footer-inner>div{opacity:1;transform:none}
     .footer.visible .footer-inner>div:nth-child(2){transition-delay:.12s}
     .footer.visible .footer-inner>div:nth-child(3){transition-delay:.24s}
-
     @keyframes glowFloat{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.55}50%{transform:translate3d(-30px,26px,0) scale(1.12);opacity:.95}}
     @keyframes titleShine{0%,60%{background-position:130% 0}100%{background-position:-60% 0}}
     @keyframes btnShine{0%,70%{left:-70%}100%{left:130%}}
@@ -242,7 +226,6 @@
     @keyframes statusIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
   </style>
 
-  <!-- ===== ADDED: small styles for the order fixes ===== -->
   <style id="baron-fix-styles">
     .cart-line-price small{display:block;color:var(--muted);font-weight:600;font-size:.78rem}
     .qty strong{min-width:22px;text-align:center}
@@ -253,7 +236,6 @@
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- HERO -->
   <header class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-inner">
@@ -278,7 +260,6 @@
     <span class="scroll-cue" aria-hidden="true"></span>
   </header>
 
-  <!-- TOOLBAR -->
   <nav class="toolbar" aria-label="Menu controls">
     <div class="toolbar-inner shell">
       <div class="search-wrap">
@@ -299,7 +280,6 @@
     </div>
   </nav>
 
-  <!-- MAIN MENU -->
   <main id="menu" class="shell">
     <section class="section-head reveal">
       <div>
@@ -403,7 +383,6 @@
     </section>
   </main>
 
-  <!-- CART -->
   <button class="cart-toggle" type="button" id="cartToggle" aria-expanded="false" aria-controls="cart">Order <span class="cart-count" id="cartCount">0</span></button>
   <div class="scrim" id="scrim" hidden></div>
 
@@ -425,7 +404,6 @@
     </div>
   </aside>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-inner">
       <div>
@@ -447,13 +425,11 @@
     </div>
   </footer>
 
-  <!-- GUEST TOAST (hidden by default) -->
   <div id="guestToast" class="floating-toast" style="display:none;">
     <strong>Notification</strong>
     <span>Message description</span>
   </div>
 
-  <!-- Firebase connection added. Original website code below is unchanged. -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
@@ -473,7 +449,6 @@
     const firebaseAuth = getAuth(firebaseApp);
     const firebaseDb = getFirestore(firebaseApp);
 
-    // Firebase connection is exposed without changing the existing website script.
     window.baronFirebase = { app: firebaseApp, auth: firebaseAuth, db: firebaseDb };
 
     signInAnonymously(firebaseAuth).catch((error) => {
@@ -481,7 +456,6 @@
     });
   </script>
 
-  <!-- ===== ADDED: sends orders / service requests to Firestore (reads your connection above) ===== -->
   <script type="module" id="baron-orders-firebase">
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
     import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
@@ -491,7 +465,6 @@
       const off = onAuthStateChanged(auth, user => { if (user) { off(); resolve(user); } });
     });
 
-    // window.baronSend('orders', {...}) saves one document and returns its id
     window.baronSend = async (collectionName, data) => {
       const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('Firebase sign-in timed out')), 10000));
       await Promise.race([signedIn, timeout]);
@@ -518,7 +491,8 @@
       {name:"Tiramisu",category:"Desserts",price:180,rating:4.8,available:true,image:"https://images.pexels.com/photos/3026808/pexels-photo-3026808.jpeg",desc:"Layered cream, soft cake, and delicate coffee cocoa finish."},
       {name:"Mojito",category:"Juice",price:100,rating:4.7,available:true,image:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/15-09-26-RalfR-WLC-0072.jpg/800px-15-09-26-RalfR-WLC-0072.jpg",desc:"Real mojito‑style glass with mint, lime, ice, and crisp sparkle."}
     ];
-    let menu = JSON.parse(localStorage.getItem('baronMenu')||'null') || defaults;
+    /* The menu starts from the built-in defaults and is replaced by the live Firestore menu below. */
+    let menu = defaults;
     let cart = new Map();
     let activeCategory = 'All';
     let lang = 'en';
@@ -564,7 +538,7 @@
     }
     function filtered(){
       const q = search.value.trim().toLowerCase();
-      let items = menu.filter(i=>i.available || activeCategory==='All');
+      let items = menu.filter(i=>i.available !== false);
       if(activeCategory!=='All') items = items.filter(i=>i.category===activeCategory);
       if(q) items = items.filter(i=>(
         i.name+' '+i.desc+' '+i.category+' '+itemName(i)+' '+itemDesc(i)+' '+labelCategory(i.category)
@@ -628,7 +602,6 @@
       localStorage.setItem(serviceKey,JSON.stringify(list));
       if(serviceChannel) serviceChannel.postMessage(req);
       showGuestToast(type,`Ticket ${req.id} sent to the staff service desk.`);
-      // simple simulated status flow
       setTimeout(()=>{req.status='In progress';updateServiceList();},2000);
       setTimeout(()=>{req.status='Completed';updateServiceList();},5000);
       return req;
@@ -741,7 +714,7 @@
     $('langEn').addEventListener('click',()=>setLang('en'));
     $('langAm').addEventListener('click',()=>setLang('am'));
 
-    /* -------------------- Reveal Animation (adds .visible) -------------------- */
+    /* -------------------- Reveal Animation -------------------- */
     const observer = new IntersectionObserver(entries=>{
       entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('visible'); });
     },{threshold:0.1});
@@ -754,10 +727,8 @@
     applyFullLanguage();
   </script>
 
-  <!-- ===== ADDED: ORDER FIXES (cart view, quantities, send to Firestore) ===== -->
   <script id="baron-fixes">
   (function(){
-    /* 1) Missing text keys (they were showing as raw words like "add" or "search") */
     Object.assign(translations.en,{
       top:'Top pick',contactless:'Contactless',available:'Available',add:'Add',
       noResults:'No items match your search.',cartEmptyTitle:'Your order is empty',cartEmptyText:'Add items from the menu to start.',
@@ -802,7 +773,6 @@
     const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const MODES_EN = ['Dine-in','Takeaway','Delivery'];
 
-    /* 2) Cart panel was never defined (this is why the cart did not open) */
     window.cartPanel = $('cart');
     new MutationObserver(()=>{
       const o = cartPanel.classList.contains('open');
@@ -815,12 +785,10 @@
       setTimeout(()=>t.focus({preventScroll:true}),600);
     });
 
-    /* table / room input inside the cart */
     const tbl=document.createElement('input');
     tbl.id='orderTable'; tbl.placeholder=ui('questionTable');
     $('sendOrder').parentNode.insertBefore(tbl,$('sendOrder'));
 
-    /* 3) Cart that shows what the guest chose, with + / - buttons */
     function updateLoyalty(count){
       $('loyaltyProgress').style.width=Math.min(100,count/5*100)+'%';
       $('rewardBadge').textContent=Math.min(count,5)+' / 5';
@@ -863,7 +831,6 @@
     });
     $('orderMode').addEventListener('change',()=>{ $('cartMode').textContent=$('orderMode').options[$('orderMode').selectedIndex].textContent; });
 
-    /* option labels in the order-type select were being cut to single letters */
     const _apply=applyFullLanguage;
     applyFullLanguage=function(){
       _apply();
@@ -872,7 +839,6 @@
       $('orderTable').placeholder=ui('questionTable');
     };
 
-    /* 4) Send the order to Firestore (the other website reads the "orders" collection) */
     $('sendOrder').addEventListener('click',async()=>{
       const status=$('orderStatus'), btn=$('sendOrder');
       const count=[...cart.values()].reduce((a,i)=>a+i.qty,0);
@@ -905,13 +871,12 @@
       }finally{ btn.disabled=false; }
     });
 
-    /* 5) Waiter / bill / question requests also go to Firestore ("serviceRequests") */
     const _save=saveServiceRequest;
     saveServiceRequest=function(type,details){
       const d=details||{};
       if(!String(d.table||'').trim()){ showGuestToast(type,ui('needTable')); return null; }
       if(type==='Service Question' && !String(d.text||'').trim()){ showGuestToast(type,ui('needQuestion')); return null; }
-      const req=_save(type,d);   // keeps your original local behaviour + toast
+      const req=_save(type,d);
       if(window.baronSend){
         window.baronSend('serviceRequests',{ticketId:req.id,type,details:d,status:'New',source:'baron-menu',language:lang})
           .catch(err=>{ console.error('Baron service request failed:',err); showGuestToast(type,ui('sendFailed')); });
@@ -919,12 +884,10 @@
       return req;
     };
 
-    /* re-render everything now that the missing text keys exist */
     setLang(lang);
   })();
   </script>
 
-  <!-- ===== ADDED: EXTRA ANIMATIONS SCRIPT ===== -->
   <script id="baron-animations-js">
   (function(){
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -984,51 +947,33 @@
     bumpOnChange('toolbarTotal');
   })();
   </script>
-<script type="module" id="baron-live-menu">
-  import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-  const { db } = window.baronFirebase;
-  const PLACEHOLDER = "https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg";
 
-  // Respect the On/Off button on every tab, including "All"
-  window.filtered = function () {
-    const q = search.value.trim().toLowerCase();
-    let items = menu.filter(i => i.available !== false);
-    if (activeCategory !== 'All') items = items.filter(i => i.category === activeCategory);
-    if (q) items = items.filter(i => (
-      i.name + ' ' + i.desc + ' ' + i.category + ' ' + itemName(i) + ' ' + itemDesc(i) + ' ' + labelCategory(i.category)
-    ).toLowerCase().includes(q));
-    const pf = priceFilter.value;
-    if (pf !== 'all') items = items.filter(i =>
-      pf === 'under100' ? i.price < 100 :
-      pf === '100to200' ? (i.price >= 100 && i.price <= 200) :
-      i.price > 200);
-    if (sort.value === 'low') items.sort((a, b) => a.price - b.price);
-    else if (sort.value === 'high') items.sort((a, b) => b.price - a.price);
-    else items.sort((a, b) => b.rating - a.rating);
-    return items;
-  };
+  <!-- LIVE MENU from Firestore "menu" collection (managed from the staff dashboard) -->
+  <script type="module" id="baron-live-menu">
+    import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+    const { db } = window.baronFirebase;
+    const PLACEHOLDER = "https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg";
 
-  // Live menu from Firestore
-  onSnapshot(collection(db, "menu"), snap => {
-    if (snap.empty) return;              // keep built-in defaults until the menu is imported
-    menu = snap.docs.map(d => {
-      const x = d.data();
-      return {
-        id: d.id,
-        name: x.name || "Unnamed item",
-        category: x.category || "Main",
-        price: Number(x.price) || 0,
-        rating: Number(x.rating) || 4.6,
-        available: x.available !== false,
-        image: x.image || PLACEHOLDER,
-        desc: x.desc || ""
-      };
-    });
-    if (activeCategory !== 'All' && !categories().includes(activeCategory)) activeCategory = 'All';
-    renderCategories();
-    renderMenu();
-    renderCart();
-  }, err => console.error("Menu load failed:", err));
-</script>
+    onSnapshot(collection(db, "menu"), snap => {
+      if (snap.empty) return; // keep built-in defaults until the menu is imported
+      menu = snap.docs.map(d => {
+        const x = d.data();
+        return {
+          id: d.id,
+          name: x.name || "Unnamed item",
+          category: x.category || "Main",
+          price: Number(x.price) || 0,
+          rating: Number(x.rating) || 4.6,
+          available: x.available !== false,
+          image: x.image || PLACEHOLDER,
+          desc: x.desc || ""
+        };
+      });
+      if (activeCategory !== 'All' && !categories().includes(activeCategory)) activeCategory = 'All';
+      renderCategories();
+      renderMenu();
+      renderCart();
+    }, err => console.error("Menu load failed:", err));
+  </script>
 </body>
 </html>
