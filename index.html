@@ -984,5 +984,51 @@
     bumpOnChange('toolbarTotal');
   })();
   </script>
+<script type="module" id="baron-live-menu">
+  import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+  const { db } = window.baronFirebase;
+  const PLACEHOLDER = "https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg";
+
+  // Respect the On/Off button on every tab, including "All"
+  window.filtered = function () {
+    const q = search.value.trim().toLowerCase();
+    let items = menu.filter(i => i.available !== false);
+    if (activeCategory !== 'All') items = items.filter(i => i.category === activeCategory);
+    if (q) items = items.filter(i => (
+      i.name + ' ' + i.desc + ' ' + i.category + ' ' + itemName(i) + ' ' + itemDesc(i) + ' ' + labelCategory(i.category)
+    ).toLowerCase().includes(q));
+    const pf = priceFilter.value;
+    if (pf !== 'all') items = items.filter(i =>
+      pf === 'under100' ? i.price < 100 :
+      pf === '100to200' ? (i.price >= 100 && i.price <= 200) :
+      i.price > 200);
+    if (sort.value === 'low') items.sort((a, b) => a.price - b.price);
+    else if (sort.value === 'high') items.sort((a, b) => b.price - a.price);
+    else items.sort((a, b) => b.rating - a.rating);
+    return items;
+  };
+
+  // Live menu from Firestore
+  onSnapshot(collection(db, "menu"), snap => {
+    if (snap.empty) return;              // keep built-in defaults until the menu is imported
+    menu = snap.docs.map(d => {
+      const x = d.data();
+      return {
+        id: d.id,
+        name: x.name || "Unnamed item",
+        category: x.category || "Main",
+        price: Number(x.price) || 0,
+        rating: Number(x.rating) || 4.6,
+        available: x.available !== false,
+        image: x.image || PLACEHOLDER,
+        desc: x.desc || ""
+      };
+    });
+    if (activeCategory !== 'All' && !categories().includes(activeCategory)) activeCategory = 'All';
+    renderCategories();
+    renderMenu();
+    renderCart();
+  }, err => console.error("Menu load failed:", err));
+</script>
 </body>
 </html>
