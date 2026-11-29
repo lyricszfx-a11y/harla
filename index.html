@@ -445,7 +445,7 @@
       measurementId: "G-DRJH5JGQQ0"
     };
 
-    const firebaseApp = initializeApp(firebaseConfig);
+    const firebaseApp = initializeApp(firebaseConfig, "guest");
     const firebaseAuth = getAuth(firebaseApp);
     const firebaseDb = getFirestore(firebaseApp);
 
